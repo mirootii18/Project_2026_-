@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveSchool — Профиль</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body onload="initProfilePage()">
+
+<div class="nav">
+    <div class="logo">DriveSchool</div>
+    <div class="nav-links">
+        <button class="nav-btn" onclick="go('index.html')">Главная</button>
+        <button class="nav-btn" onclick="go('tariffs.html')">Тарифы</button>
+        <button class="nav-btn" onclick="go('test.html')">Тест ПДД</button>
+        <button class="nav-btn profile-btn active" onclick="openModal()">
+            <img src="images/profile.svg" class="profile-icon" alt="Профиль">
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Профиль -->
+    <div class="section profile-header-section">
+        <div class="profile-info">
+            <div class="avatar-large">
+                <span class="profile-initials">👤</span>
+            </div>
+            <div class="profile-details">
+                <h2 class="profile-name">Пользователь</h2>
+                <p class="profile-status">Ученик автошколы</p>
+                <p class="profile-phone">📞 Загрузка...</p>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-primary" onclick="scrollToCalendar()">
+                    📅 Моё расписание
+                </button>
+                <button class="btn btn-secondary" onclick="go('test.html')">
+                    📝 Пройти тест
+                </button>
+                <button class="btn btn-outline" onclick="logout()">
+                    🚪 Выйти
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="section stats-section">
+        <h3 class="section-title">Моя статистика</h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="lessons-count">0</div>
+                    <div class="stat-label">Занятий пройдено</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="tests-count">0</div>
+                    <div class="stat-label">Тестов сдано</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="average-score">0</div>
+                    <div class="stat-label">Средний балл</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="exam-ready">0%</div>
+                    <div class="stat-label">Готовность к экзамену</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Бронирование занятия -->
+    <div class="section booking-section">
+        <h3 class="section-title">📅 Записаться на занятие</h3>
+        <div class="booking-form">
+            <div class="form-group">
+                <label>👨‍🏫 Выберите инструктора</label>
+                <select id="instructor-select" class="form-control" onchange="loadAvailableSlots()">
+                    <option value="">-- Выберите инструктора --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>📅 Дата занятия</label>
+                <input type="date" id="booking-date" class="form-control" onchange="loadAvailableSlots()">
+            </div>
+            
+            <div class="form-group">
+                <label>⏰ Время занятия</label>
+                <select id="booking-time" class="form-control" disabled>
+                    <option value="">-- Сначала выберите дату и инструктора --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>📚 Тип занятия</label>
+                <select id="lesson-type" class="form-control">
+                    <option value="practice">🚗 Практическое вождение</option>
+                    <option value="theory">📖 Теоретическое занятие</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>💬 Дополнительные пожелания</label>
+                <textarea id="booking-notes" class="form-control" rows="3" placeholder="Например: нужно отработать парковку, хотелось бы утреннее время..."></textarea>
+            </div>
+            
+            <button class="btn btn-primary" onclick="createBooking()" style="width: 100%;">✏️ Записаться на занятие</button>
+        </div>
+    </div>
+
+
+    <!-- Ближайшие занятия (динамические из БД) -->
+    <div class="section upcoming-section">
+        <h3 class="section-title">Ближайшие занятия</h3>
+        <div class="lessons-list" id="lessons-list">
+            <div class="loading">Загрузка занятий...</div>
+        </div>
+    </div>
+
+    <!-- Прогресс обучения -->
+    <div class="section progress-section">
+        <h3 class="section-title">Прогресс обучения</h3>
+        <div class="progress-items">
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Теоретический курс</span>
+                    <span id="theory-progress-text">75%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="theory-progress-bar" style="width: 75%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span>Практическое вождение</span>
+                    <span id="practice-progress-text">60%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="practice-progress-bar" style="width: 60%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <span> +7 (999) 123-45-67</span>
+        <span> г. Москва, ул. Автомобильная, д. 10</span>
+    </div>
+</footer>
+
+<!-- Модальное окно входа/регистрации -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div id="login">
+            <h3>Вход</h3>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" id="login-phone" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" id="login-password" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Войти</button>
+            <p class="form-toggle">Нет аккаунта? <a href="#" onclick="toggleForm(); return false;">Зарегистрироваться</a></p>
+        </div>
+
+        <div id="register" class="hidden">
+            <h3>Регистрация</h3>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Имя" id="reg-firstname" autocomplete="given-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Фамилия" id="reg-lastname" autocomplete="family-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" id="reg-phone" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" id="reg-password" autocomplete="new-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+            <p class="form-toggle">Уже есть аккаунт? <a href="#" onclick="toggleForm(); return false;">Войти</a></p>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

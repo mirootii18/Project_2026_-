@@ -1,0 +1,1936 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #e8e8e8;
+    color: #111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background-color: #d4d4d4;
+    border-bottom: 3px solid #ffcc00;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 70px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+}
+
+.nav-btn {
+    margin: 0;
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #111;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background-color: #ffcc00;
+}
+
+.nav-btn.active {
+    background-color: #ffcc00;
+    font-weight: 600;
+}
+
+.profile-btn {
+    background-color: #ffcc00;
+    
+}
+
+/* Container */
+.container {
+    flex: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    width: 100%;
+}
+
+/* Sections */
+.section {
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    padding: 35px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    border: 1px solid #d5d5d5;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Hero Block */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: #ffcc00;
+    color: #111;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #ffcc00;
+}
+
+.btn-primary:hover {
+    background-color: #e6b800;
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ffcc00;
+}
+
+.btn-secondary:hover {
+    background-color: #ffcc00;
+}
+
+.btn-details {
+    background-color: #ffcc00;
+    padding: 10px 25px;
+    font-size: 15px;
+}
+
+/* Advantages Cards */
+.cards-row {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.advantage-card {
+    background-color: #e2e2e2;
+    padding: 25px 20px;
+    border-radius: 16px;
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #cecece;
+}
+
+.advantage-card .icon {
+    font-size: 36px;
+}
+
+.advantage-card .text {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Course Cards */
+.course-card, .tariff-card {
+    background-color: #e2e2e2;
+    padding: 25px 30px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 1px solid #cecece;
+}
+
+.course-card.popular {
+    border-left: 6px solid #ffcc00;
+}
+
+.category-name {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.course-right {
+    text-align: right;
+}
+
+.duration {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Trial Card */
+.trial-card {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.trial-card h3 {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Footer */
+.footer {
+    background-color: #d4d4d4;
+    padding: 25px 40px;
+    margin-top: auto;
+    border-top: 1px solid #b0b0b0;
+}
+
+.footer-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    color: #222;
+    font-size: 16px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #f0f0f0;
+    padding: 30px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    border: 1px solid #aaa;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    font-size: 16px;
+    background: white;
+}
+
+.modal-content h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-toggle {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-toggle a {
+    color: #111;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #555;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Test Styles */
+#quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.question-text {
+    font-size: 24px;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.answer-btn {
+    padding: 16px 20px;
+    background: white;
+    border: 2px solid #d0d0d0;
+    border-radius: 50px;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.answer-btn:hover {
+    border-color: #ffcc00;
+    background: #fff9e6;
+}
+
+.answer-btn.correct {
+    background: #a5d6a5;
+    border-color: #2e7d32;
+}
+
+.answer-btn.wrong {
+    background: #ef9a9a;
+    border-color: #c62828;
+}
+
+.result-message {
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#next-btn, #restart-btn {
+    margin: 10px auto 0;
+    display: block;
+    min-width: 200px;
+}
+
+/* Profile Styles */
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.avatar {
+    font-size: 80px;
+    background: #d4d4d4;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid #ffcc00;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 20px;
+}
+
+
+
+/* Validation Styles */
+.input-error {
+    border: 2px solid #ff4444 !important;
+    background-color: #fff5f5 !important;
+}
+
+.error-message {
+    display: block;
+    color: #ff4444;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    padding-left: 18px;
+}
+
+/* Phone input styling */
+input[type="tel"] {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 5px;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    font-size: 16px;
+    background: white;
+}
+
+/* Success animation for buttons */
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Modal animation */
+.modal-content {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Disabled button style */
+.answer-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Additional polish for forms */
+.modal-content input:focus {
+    outline: none;
+    border-color: #ffcc00;
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.2);
+}
+
+.modal-content input::placeholder {
+    color: #999;
+    font-size: 14px;
+}
+/* Input wrapper for better error positioning */
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 5px;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    font-size: 16px;
+    background: white;
+    transition: all 0.2s;
+}
+.profile-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Для кнопки профиля убираем лишние отступы */
+.profile-btn {
+    padding: 8px 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Увеличенные отступы между полями */
+.modal-content .input-wrapper {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 0;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    font-size: 16px;
+    background: white;
+    transition: all 0.2s;
+}
+
+/* Отступ перед кнопкой */
+.modal-content .btn-primary {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/* Стили для ошибок */
+.error-message {
+    display: block;
+    color: #ff4444;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 0;
+    padding-left: 18px;
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    white-space: nowrap;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 480px) {
+    .error-message {
+        white-space: normal;
+        bottom: -35px;
+    }
+}
+
+/* Увеличиваем отступ снизу у wrapper когда есть ошибка */
+.input-wrapper.has-error {
+    margin-bottom: 30px;
+}
+
+/* Стили для невалидного поля */
+.input-error {
+    border: 2px solid #ff4444 !important;
+    background-color: #fff5f5 !important;
+}
+
+/* Анимация появления ошибки */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.input-error {
+    animation: shake 0.3s ease-in-out;
+}
+/* Стили для страницы теста */
+.hero-stats {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.stat-badge {
+    background: #e2e2e2;
+    padding: 20px 30px;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 140px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 700;
+    color: #111;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Сетка билетов */
+.tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.ticket-card {
+    background: #e2e2e2;
+    padding: 25px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.ticket-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border-color: #ffcc00;
+}
+
+.ticket-number {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.ticket-theme {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.ticket-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+.ticket-btn {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* Активный тест */
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #d0d0d0;
+}
+
+.current-ticket {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.question-counter {
+    color: #666;
+    font-size: 14px;
+}
+
+.test-info-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.errors-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.error-dot {
+    width: 10px;
+    height: 10px;
+    background: #ff4444;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.question-progress {
+    height: 4px;
+    background: #d0d0d0;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #ffcc00;
+    transition: width 0.3s ease;
+}
+
+.question-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.answers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.answer-item:hover {
+    background: #fff9e6;
+    border-color: #ffcc00;
+}
+
+.answer-item input[type="radio"] {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.answer-item label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.correct-answer {
+    background: #c8e6c9 !important;
+    border-color: #4caf50 !important;
+}
+
+.wrong-answer {
+    background: #ffcdd2 !important;
+    border-color: #f44336 !important;
+}
+
+.question-tip {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff9e6;
+    border-left: 4px solid #ffcc00;
+    border-radius: 8px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.test-footer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Результаты */
+.results-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.result-header {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.result-header.passed {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.result-header.failed {
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+}
+
+.result-emoji {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.result-header h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.result-subtitle {
+    color: #666;
+    font-size: 16px;
+}
+
+.result-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #e2e2e2;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-card.correct .stat-value {
+    color: #4caf50;
+}
+
+.stat-card.wrong .stat-value {
+    color: #f44336;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.mistakes-review {
+    margin-top: 30px;
+    padding: 25px;
+    background: #e2e2e2;
+    border-radius: 16px;
+}
+
+.mistakes-review h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.mistake-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.mistake-header {
+    margin-bottom: 15px;
+}
+
+.mistake-number {
+    font-weight: 600;
+    color: #f44336;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.mistake-question {
+    margin-bottom: 10px;
+}
+
+.mistake-answer {
+    color: #f44336;
+    margin-bottom: 5px;
+}
+
+.mistake-correct {
+    color: #4caf50;
+    margin-bottom: 10px;
+}
+
+.mistake-tip {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fff9e6;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.no-mistakes {
+    text-align: center;
+    color: #4caf50;
+    font-size: 18px;
+    padding: 20px;
+}
+
+.results-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .result-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .test-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .test-info-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .results-actions {
+        flex-direction: column;
+    }
+    
+    .results-actions .btn {
+        width: 100%;
+    }
+}
+/* ==================== СТИЛИ ДЛЯ СТРАНИЦЫ ТАРИФОВ ==================== */
+.tariffs-section {
+    padding: 35px 40px;
+}
+
+.tariff-card {
+    background: #e8e8e8;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid #d0d0d0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tariff-card.popular {
+    border: 2px solid #ffcc00;
+    background: #f0f0f0;
+}
+
+.tariff-badge {
+    background: #ffcc00;
+    color: #111;
+    padding: 8px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+    border-radius: 0 0 15px 0;
+}
+
+.tariff-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+}
+
+.tariff-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.category-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+}
+
+.category-desc {
+    font-size: 16px;
+    color: #666;
+}
+
+.tariff-right {
+    text-align: right;
+}
+
+.duration {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+/* Дополнительные услуги */
+.extra-services {
+    padding: 35px 40px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.service-card {
+    background: #e2e2e2;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    border: 1px solid #d0d0d0;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.service-card p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.service-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* ==================== МОДАЛЬНЫЕ ОКНА ТАРИФОВ ==================== */
+.tariff-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.tariff-modal-content {
+    background: #f0f0f0;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid #aaa;
+    animation: slideIn 0.3s ease;
+}
+
+.tariff-modal .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #555;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.tariff-modal .modal-close:hover {
+    background: #ddd;
+    color: #111;
+}
+
+.tariff-modal-header {
+    padding: 35px 40px 20px;
+    border-bottom: 2px solid #d0d0d0;
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 25px 25px 0 0;
+}
+
+.tariff-modal-header h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.tariff-modal-price {
+    font-size: 36px;
+    font-weight: 700;
+    color: #111;
+}
+
+.tariff-modal-body {
+    padding: 30px 40px;
+}
+
+.tariff-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #e2e2e2;
+    border-radius: 15px;
+}
+
+.tariff-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.detail-item {
+    display: flex;
+    gap: 20px;
+    background: #e8e8e8;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #d5d5d5;
+}
+
+.detail-icon {
+    font-size: 32px;
+    min-width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d5d5d5;
+    border-radius: 12px;
+}
+
+.detail-content h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.detail-content p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.detail-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.detail-content li {
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+    color: #444;
+    font-size: 14px;
+}
+
+.detail-content li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.tariff-schedule {
+    background: #e2e2e2;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.tariff-schedule h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.schedule-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.schedule-option:last-child {
+    border-bottom: none;
+}
+
+.schedule-name {
+    font-weight: 600;
+    color: #111;
+}
+
+.schedule-time {
+    color: #666;
+}
+
+.tariff-note {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff9e6;
+    border-left: 4px solid #ffcc00;
+    border-radius: 10px;
+}
+
+.tariff-note.highlight {
+    background: linear-gradient(135deg, #fff9e6, #fff3cd);
+}
+
+.tariff-note p {
+    margin: 0;
+    color: #333;
+}
+
+.tariff-modal-footer {
+    padding: 20px 40px 35px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    border-top: 2px solid #d0d0d0;
+    background: #e8e8e8;
+    border-radius: 0 0 25px 25px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tariff-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .tariff-right {
+        text-align: center;
+    }
+    
+    .tariff-details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tariff-modal-content {
+        width: 95%;
+        padding: 0;
+    }
+    
+    .tariff-modal-header,
+    .tariff-modal-body,
+    .tariff-modal-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .tariff-modal-footer {
+        flex-direction: column;
+    }
+    
+    .tariff-modal-footer .btn {
+        width: 100%;
+    }
+    
+    .schedule-option {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+/* Анимация появления */
+@keyframes slideIn {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+/* ==================== СТИЛИ ДЛЯ ПРОФИЛЯ ==================== */
+.profile-header-section {
+    padding: 35px 40px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    background: #d4d4d4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #ffcc00;
+}
+
+.profile-initials {
+    font-size: 48px;
+    font-weight: 600;
+    color: #111;
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 28px;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.profile-status {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.profile-phone {
+    color: #444;
+    font-size: 16px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #ffcc00;
+    color: #111;
+}
+
+.btn-outline:hover {
+    background: #ffcc00;
+}
+
+/* Статистика */
+.stats-section {
+    padding: 35px 40px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: #e2e2e2;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #d0d0d0;
+}
+
+.stat-icon {
+    font-size: 40px;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Ближайшие занятия */
+.upcoming-lessons {
+    margin-top: 40px;
+}
+
+.upcoming-lessons h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lesson-item {
+    background: #e8e8e8;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #d5d5d5;
+    transition: all 0.2s;
+}
+
+.lesson-item:hover {
+    background: #e0e0e0;
+}
+
+.lesson-date {
+    text-align: center;
+    min-width: 60px;
+}
+
+.lesson-day {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.lesson-number {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+}
+
+.lesson-info {
+    flex: 1;
+}
+
+.lesson-title {
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.lesson-time,
+.lesson-instructor {
+    font-size: 14px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.lesson-status {
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lesson-status.confirmed {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.lesson-status.pending {
+    background: #fff9e6;
+    color: #f57c00;
+}
+
+/* Прогресс обучения */
+.progress-section {
+    padding: 35px 40px;
+}
+
+.progress-items {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.progress-item {
+    width: 100%;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #111;
+    font-weight: 500;
+}
+
+.progress-bar-container {
+    height: 8px;
+    background: #d0d0d0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #ffcc00;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Адаптивность для профиля */
+@media (max-width: 768px) {
+    .profile-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-actions {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .lesson-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .lesson-date {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .lesson-number {
+        font-size: 24px;
+    }
+    
+    .stat-card {
+        padding: 20px;
+    }
+}
+
+
+/* ==================== СТИЛИ ДЛЯ БРОНИРОВАНИЯ ЗАНЯТИЙ ==================== */
+
+/* Форма бронирования */
+.booking-section {
+    padding: 35px 40px;
+}
+
+.booking-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #ffcc00;
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.1);
+}
+
+select.form-control {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+}
+
+select.form-control:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+textarea.form-control {
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Кнопка отмены бронирования */
+.btn-cancel {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+    transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+    background: #c82333;
+    transform: scale(1.02);
+}
+
+/* Статусы занятий */
+.lesson-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lesson-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.lesson-status.confirmed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.lesson-status.completed {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.lesson-status.cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Карточки занятий в профиле */
+.lesson-item {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.lesson-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.lesson-date {
+    text-align: center;
+    min-width: 70px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 12px;
+}
+
+.lesson-day {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.lesson-number {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1;
+}
+
+.lesson-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.lesson-title {
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.lesson-time,
+.lesson-instructor,
+.lesson-car {
+    font-size: 13px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.lesson-notes {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+    font-style: italic;
+    padding-top: 5px;
+    border-top: 1px dashed #ddd;
+}
+
+/* Сообщение об отсутствии занятий */
+.no-bookings {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-size: 16px;
+    background: #f9f9f9;
+    border-radius: 15px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .booking-section {
+        padding: 25px 20px;
+    }
+    
+    .lesson-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .lesson-date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+    
+    .lesson-day {
+        font-size: 16px;
+    }
+    
+    .lesson-number {
+        font-size: 24px;
+    }
+    
+    .lesson-info {
+        text-align: center;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-control {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Анимации для форм */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.booking-form {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Стили для выбранного инструктора */
+.instructor-card {
+    background: #fff9e6;
+    border: 1px solid #ffcc00;
+}
+
+/* Стили для календаря в форме */
+input[type="date"].form-control {
+    cursor: pointer;
+}
+
+input[type="date"].form-control::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.5);
+}
+
+/* Стили для disabled состояний */
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #f5f5f5;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Индикатор загрузки */
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffcc00;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Успешное сообщение */
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Сообщение об ошибке */
+.error-message-form {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Разделитель в форме */
+.form-divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: #ddd;
+}
+
+.form-divider::before {
+    left: 0;
+}
+
+.form-divider::after {
+    right: 0;
+}
+
+.form-divider span {
+    background: #f0f0f0;
+    padding: 0 15px;
+    color: #999;
+    font-size: 14px;
+}

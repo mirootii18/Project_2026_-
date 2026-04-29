@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveSchool — Главная</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav">
+    <div class="logo">DriveSchool</div>
+    <div class="nav-links">
+        <button class="nav-btn active" onclick="go('index.html')">Главная</button>
+        <button class="nav-btn" onclick="go('tariffs.html')">Тарифы</button>
+        <button class="nav-btn" onclick="go('test.html')">Тест ПДД</button>
+        <button class="nav-btn profile-btn" onclick="openModal()">
+        <img src="images/profile.svg" class="profile-icon" alt="Профиль">
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Hero Block -->
+    <div class="section hero">
+        <div class="hero-content">
+            <h1>Сдай на права без проблем вместе с DriveSchool</h1>
+            <p class="hero-subtitle">Онлайн запись + Сопровождение вас на всём пути</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="go('tariffs.html')">Начать обучение</button>
+                <button class="btn btn-secondary" onclick="go('test.html')">Тест ПДД</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/car.svg" alt="Обучение вождению">
+        </div>
+    </div>
+
+    <!-- Advantages Block -->
+    <div class="section advantages">
+        <h3 class="section-title">Преимущества</h3>
+        <div class="cards-row">
+            <div class="advantage-card">
+                <span class="icon"><img src="images/ycheba.svg"></span>
+                <span class="text">Вся нужная теория в одном месте</span>
+            </div>
+            <div class="advantage-card">
+                <span class="icon"><img src="images/prepod.svg"></span>
+                <span class="text">Опытные инструкторы</span>
+            </div>
+            <div class="advantage-card">
+                <span class="icon"><img src="images/star.svg"></span>
+                <span class="text">Высокий процент сдачи</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Block (Popular) -->
+    <div class="section courses">
+        <h3 class="section-title">Курсы</h3>
+        <div class="course-card popular">
+            <div class="course-left">
+                <span class="category-name">Категория B</span>
+            </div>
+            <div class="course-right">
+                <div class="duration">Обучение 2-3 месяца</div>
+                <div class="price">от 29 000₽</div>
+                <button class="nav-btn" onclick="go('tariffs.html')">Подробнее</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trial Test Block -->
+    <div class="section trial-test">
+        <div class="trial-card">
+            <h3>Пройти пробный тест</h3>
+            <button class="btn btn-primary" onclick="go('test.html')">Начать тест</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <span> +7 (999) 123-45-67</span>
+        <span> г. Москва, ул. Автомобильная, д. 10</span>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div id="login">
+            <h3>Вход</h3>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" id="login-phone" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" id="login-password" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Войти</button>
+            <p class="form-toggle">Нет аккаунта? <a href="#" onclick="toggleForm(); return false;">Зарегистрироваться</a></p>
+        </div>
+
+        <div id="register" class="hidden">
+            <h3>Регистрация</h3>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Имя" id="reg-firstname" autocomplete="given-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Фамилия" id="reg-lastname" autocomplete="family-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" id="reg-phone" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" id="reg-password" autocomplete="new-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+            <p class="form-toggle">Уже есть аккаунт? <a href="#" onclick="toggleForm(); return false;">Войти</a></p>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

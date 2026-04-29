@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveSchool — Тест ПДД</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav">
+    <div class="logo">DriveSchool</div>
+    <div class="nav-links">
+        <button class="nav-btn" onclick="go('index.html')">Главная</button>
+        <button class="nav-btn" onclick="go('tariffs.html')">Тарифы</button>
+        <button class="nav-btn active" onclick="go('test.html')">Тест ПДД</button>
+        <button class="nav-btn profile-btn" onclick="openModal()">
+            <img src="images/profile.svg" class="profile-icon" alt="Профиль">
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Hero Block -->
+    <div class="section hero">
+        <div class="hero-content">
+            <h1>Проверь знания ПДД</h1>
+            <p class="hero-subtitle">5 экзаменационных билетов • 20 вопросов • 2 ошибки</p>
+        </div>
+        <div class="hero-image">
+            <div class="hero-stats">
+                <div class="stat-badge">
+                    <span class="stat-number">800+</span>
+                    <span class="stat-label">вопросов</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">сдают с нами</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Выбор билета -->
+    <div class="section tickets-section" id="tickets-section">
+        <h3 class="section-title">Выберите билет</h3>
+        <div class="tickets-grid">
+            <div class="ticket-card" onclick="selectTicket(1)">
+                <div class="ticket-number">Билет №1</div>
+                <div class="ticket-theme">Общие положения, дорожные знаки</div>
+                <div class="ticket-stats">
+                    <span>📋 20 вопросов</span>
+                    <span>⏱️ ~20 мин</span>
+                </div>
+                <button class="btn btn-primary ticket-btn">Начать</button>
+            </div>
+            <div class="ticket-card" onclick="selectTicket(2)">
+                <div class="ticket-number">Билет №2</div>
+                <div class="ticket-theme">Разметка, сигналы светофора</div>
+                <div class="ticket-stats">
+                    <span>📋 20 вопросов</span>
+                    <span>⏱️ ~20 мин</span>
+                </div>
+                <button class="btn btn-primary ticket-btn">Начать</button>
+            </div>
+            <div class="ticket-card" onclick="selectTicket(3)">
+                <div class="ticket-number">Билет №3</div>
+                <div class="ticket-theme">Маневрирование, обгон</div>
+                <div class="ticket-stats">
+                    <span>📋 20 вопросов</span>
+                    <span>⏱️ ~20 мин</span>
+                </div>
+                <button class="btn btn-primary ticket-btn">Начать</button>
+            </div>
+            <div class="ticket-card" onclick="selectTicket(4)">
+                <div class="ticket-number">Билет №4</div>
+                <div class="ticket-theme">Проезд перекрестков</div>
+                <div class="ticket-stats">
+                    <span>📋 20 вопросов</span>
+                    <span>⏱️ ~20 мин</span>
+                </div>
+                <button class="btn btn-primary ticket-btn">Начать</button>
+            </div>
+            <div class="ticket-card" onclick="selectTicket(5)">
+                <div class="ticket-number">Билет №5</div>
+                <div class="ticket-theme">Безопасность, первая помощь</div>
+                <div class="ticket-stats">
+                    <span>📋 20 вопросов</span>
+                    <span>⏱️ ~20 мин</span>
+                </div>
+                <button class="btn btn-primary ticket-btn">Начать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Активный тест -->
+    <div class="section test-section hidden" id="test-section">
+        <div class="test-header">
+            <div class="test-info-left">
+                <div class="current-ticket" id="current-ticket">Билет №1</div>
+                <div class="question-counter">
+                    Вопрос <span id="current-question">1</span>/<span id="total-questions">20</span>
+                </div>
+            </div>
+            <div class="test-info-right">
+                <div class="errors-counter">
+                    <span class="error-dot"></span>
+                    <span id="errors-count">0</span>/2 ошибки
+                </div>
+                <button class="btn btn-secondary" onclick="abortTest()">Прервать</button>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div class="question-progress">
+                <div class="progress-bar" id="progress-bar" style="width: 5%"></div>
+            </div>
+            
+            <div class="question-card">
+                <h4 class="question-text" id="question-text"></h4>
+                
+                <div class="answers-list" id="answers-list"></div>
+                
+                <div class="question-tip hidden" id="question-tip"></div>
+            </div>
+        </div>
+
+        <div class="test-footer">
+            <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">
+                Следующий вопрос
+            </button>
+            <button class="btn btn-secondary hidden" id="finish-btn" onclick="finishTest()">
+                Завершить тест
+            </button>
+        </div>
+    </div>
+
+    <!-- Результаты теста -->
+    <div class="section results-section hidden" id="results-section">
+        <div class="results-container">
+            <div class="result-header" id="result-header">
+                <!-- Динамически заполняется -->
+            </div>
+            
+            <div class="result-details" id="result-details">
+                <!-- Динамически заполняется -->
+            </div>
+            
+            <div class="mistakes-review hidden" id="mistakes-review">
+                <h4>Разбор ошибок</h4>
+                <div id="mistakes-list"></div>
+            </div>
+            
+            <div class="results-actions">
+                <button class="btn btn-primary" onclick="restartTest()">Пройти заново</button>
+                <button class="btn btn-secondary" onclick="backToTickets()">К выбору билета</button>
+                <button class="btn btn-secondary" onclick="toggleMistakesReview()">Разбор ошибок</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <span> +7 (999) 123-45-67</span>
+        <span> г. Москва, ул. Автомобильная, д. 10</span>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div id="login">
+            <h3>Вход</h3>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Войти</button>
+            <p class="form-toggle">Нет аккаунта? <a href="#" onclick="toggleForm(); return false;">Зарегистрироваться</a></p>
+        </div>
+
+        <div id="register" class="hidden">
+            <h3>Регистрация</h3>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Имя" autocomplete="given-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Фамилия" autocomplete="family-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" autocomplete="new-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+            <p class="form-toggle">Уже есть аккаунт? <a href="#" onclick="toggleForm(); return false;">Войти</a></p>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

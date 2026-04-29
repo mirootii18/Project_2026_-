@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveSchool — Тарифы</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav">
+    <div class="logo">DriveSchool</div>
+    <div class="nav-links">
+        <button class="nav-btn" onclick="go('index.html')">Главная</button>
+        <button class="nav-btn active" onclick="go('tariffs.html')">Тарифы</button>
+        <button class="nav-btn" onclick="go('test.html')">Тест ПДД</button>
+        <button class="nav-btn profile-btn" onclick="openModal()">
+            <img src="images/profile.svg" class="profile-icon" alt="Профиль">
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Hero Block -->
+    <div class="section hero">
+        <div class="hero-content">
+            <h1>Выберите свой путь к правам</h1>
+            <p class="hero-subtitle">Честные цены • Опытные инструкторы • Сдача с первого раза</p>
+        </div>
+        <div class="hero-image">
+            <div class="hero-stats">
+                <div class="stat-badge">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">сдают с первого раза</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">инструкторов</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Тарифы -->
+    <div class="section tariffs-section">
+        <h3 class="section-title">Наши курсы</h3>
+        
+        <!-- Категория B -->
+        <div class="tariff-card popular">
+            <div class="tariff-badge">🔥 Самый популярный</div>
+            <div class="tariff-content">
+                <div class="tariff-left">
+                    <span class="category-name">Категория B</span>
+                    <span class="category-desc">Легковой автомобиль</span>
+                </div>
+                <div class="tariff-right">
+                    <div class="duration">⏱️ Обучение 2-3 месяца</div>
+                    <div class="price">от 29 000 ₽</div>
+                    <button class="btn btn-primary" onclick="showTariffDetails('B')">Подробнее</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категория B1 -->
+        <div class="tariff-card">
+            <div class="tariff-content">
+                <div class="tariff-left">
+                    <span class="category-name">Категория B1</span>
+                    <span class="category-desc">Трициклы и квадрициклы</span>
+                </div>
+                <div class="tariff-right">
+                    <div class="duration">⏱️ Обучение 2-3 месяца</div>
+                    <div class="price">от 54 000 ₽</div>
+                    <button class="btn btn-primary" onclick="showTariffDetails('B1')">Подробнее</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категория C -->
+        <div class="tariff-card">
+            <div class="tariff-content">
+                <div class="tariff-left">
+                    <span class="category-name">Категория C</span>
+                    <span class="category-desc">Грузовой автомобиль</span>
+                </div>
+                <div class="tariff-right">
+                    <div class="duration">⏱️ Обучение 2-3 месяца</div>
+                    <div class="price">от 10 000 ₽</div>
+                    <button class="btn btn-primary" onclick="showTariffDetails('C')">Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительные услуги -->
+    <div class="section extra-services">
+        <h3 class="section-title">Дополнительные услуги</h3>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h4>Восстановление навыков</h4>
+                <p>Для тех, кто давно не сидел за рулем</p>
+                <div class="service-price">от 5 000 ₽</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h4>Дополнительные занятия</h4>
+                <p>Индивидуальные уроки вождения</p>
+                <div class="service-price">от 1 500 ₽/час</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h4>Сопровождение в ГИБДД</h4>
+                <p>Полная поддержка на экзамене</p>
+                <div class="service-price">от 3 000 ₽</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <span> +7 (999) 123-45-67</span>
+        <span> г. Москва, ул. Автомобильная, д. 10</span>
+    </div>
+</footer>
+
+<!-- Модальное окно входа/регистрации -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div id="login">
+            <h3>Вход</h3>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Войти</button>
+            <p class="form-toggle">Нет аккаунта? <a href="#" onclick="toggleForm(); return false;">Зарегистрироваться</a></p>
+        </div>
+
+        <div id="register" class="hidden">
+            <h3>Регистрация</h3>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Имя" autocomplete="given-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="text" placeholder="Фамилия" autocomplete="family-name">
+            </div>
+            <div class="input-wrapper">
+                <input type="tel" placeholder="Номер телефона" autocomplete="tel">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="Пароль" autocomplete="new-password">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+            <p class="form-toggle">Уже есть аккаунт? <a href="#" onclick="toggleForm(); return false;">Войти</a></p>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+</div>
+
+<!-- Модальные окна для тарифов -->
+<!-- Категория B -->
+<div class="tariff-modal" id="tariff-modal-B">
+    <div class="tariff-modal-content">
+        <button class="modal-close" onclick="closeTariffModal('B')">✕</button>
+        
+        <div class="tariff-modal-header">
+            <h2>Категория B — Легковой автомобиль</h2>
+            <div class="tariff-modal-price">от 29 000 ₽</div>
+        </div>
+        
+        <div class="tariff-modal-body">
+            <div class="tariff-description">
+                <p>Полный курс подготовки водителей категории «B» — самый востребованный курс в нашей автошколе. Вы получите все необходимые знания и навыки для уверенного вождения легкового автомобиля.</p>
+            </div>
+            
+            <div class="tariff-details-grid">
+                <div class="detail-item">
+                    <span class="detail-icon">📚</span>
+                    <div class="detail-content">
+                        <h4>Теоретический курс</h4>
+                        <p>134 академических часа</p>
+                        <ul>
+                            <li>Правила дорожного движения</li>
+                            <li>Основы безопасного управления</li>
+                            <li>Устройство автомобиля</li>
+                            <li>Оказание первой помощи</li>
+                            <li>Психология вождения</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">🚗</span>
+                    <div class="detail-content">
+                        <h4>Практическое вождение</h4>
+                        <p>56 академических часов</p>
+                        <ul>
+                            <li>Начальные навыки на автодроме</li>
+                            <li>Городское вождение</li>
+                            <li>Отработка экзаменационных маршрутов</li>
+                            <li>Вождение в сложных условиях</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">✅</span>
+                    <div class="detail-content">
+                        <h4>Что входит в стоимость</h4>
+                        <ul>
+                            <li>Учебные материалы и доступ к онлайн-платформе</li>
+                            <li>Топливо для учебного автомобиля</li>
+                            <li>Страховка на время обучения</li>
+                            <li>Организация внутреннего экзамена</li>
+                            <li>Сопровождение в ГИБДД</li>
+                            <li>Пробный экзамен на автодроме ГИБДД</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">🎁</span>
+                    <div class="detail-content">
+                        <h4>Бонусы при записи</h4>
+                        <ul>
+                            <li>Бесплатное пробное занятие</li>
+                            <li>Скидка 10% студентам</li>
+                            <li>Рассрочка без переплат</li>
+                            <li>Помощь в оформлении медсправки</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tariff-schedule">
+                <h4>📅 График обучения</h4>
+                <div class="schedule-options">
+                    <div class="schedule-option">
+                        <span class="schedule-name">Утренняя группа</span>
+                        <span class="schedule-time">Пн, Ср, Пт 9:00-12:00</span>
+                    </div>
+                    <div class="schedule-option">
+                        <span class="schedule-name">Вечерняя группа</span>
+                        <span class="schedule-time">Пн, Ср, Пт 18:00-21:00</span>
+                    </div>
+                    <div class="schedule-option">
+                        <span class="schedule-name">Группа выходного дня</span>
+                        <span class="schedule-time">Сб, Вс 10:00-16:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tariff-modal-footer">
+            <button class="btn btn-primary" onclick="signUp('B')">Записаться на курс</button>
+            <button class="btn btn-secondary" onclick="closeTariffModal('B')">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<!-- Категория B1 -->
+<div class="tariff-modal" id="tariff-modal-B1">
+    <div class="tariff-modal-content">
+        <button class="modal-close" onclick="closeTariffModal('B1')">✕</button>
+        
+        <div class="tariff-modal-header">
+            <h2>Категория B1 — Трициклы и квадрициклы</h2>
+            <div class="tariff-modal-price">от 54 000 ₽</div>
+        </div>
+        
+        <div class="tariff-modal-body">
+            <div class="tariff-description">
+                <p>Специализированный курс для управления трициклами и квадрициклами. Идеально подходит для любителей мототехники и тех, кому нужен компактный городской транспорт.</p>
+            </div>
+            
+            <div class="tariff-details-grid">
+                <div class="detail-item">
+                    <span class="detail-icon">📚</span>
+                    <div class="detail-content">
+                        <h4>Теоретический курс</h4>
+                        <p>120 академических часов</p>
+                        <ul>
+                            <li>ПДД с акцентом на мототехнику</li>
+                            <li>Особенности управления трициклами</li>
+                            <li>Техническое обслуживание</li>
+                            <li>Безопасность и экипировка</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">🏍️</span>
+                    <div class="detail-content">
+                        <h4>Практическое вождение</h4>
+                        <p>40 академических часов</p>
+                        <ul>
+                            <li>Маневрирование на площадке</li>
+                            <li>Городское вождение</li>
+                            <li>Экстремальное торможение</li>
+                            <li>Вождение в разную погоду</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">✅</span>
+                    <div class="detail-content">
+                        <h4>Что входит в стоимость</h4>
+                        <ul>
+                            <li>Аренда учебного трицикла</li>
+                            <li>Защитная экипировка на время занятий</li>
+                            <li>Топливо и технические жидкости</li>
+                            <li>Страховка на период обучения</li>
+                            <li>Сопровождение в ГИБДД</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tariff-note">
+                <p>💡 <strong>Важно:</strong> Для записи на курс категории B1 необходимо уже иметь права категории B или проходить обучение параллельно.</p>
+            </div>
+        </div>
+        
+        <div class="tariff-modal-footer">
+            <button class="btn btn-primary" onclick="signUp('B1')">Записаться на курс</button>
+            <button class="btn btn-secondary" onclick="closeTariffModal('B1')">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<!-- Категория C -->
+<div class="tariff-modal" id="tariff-modal-C">
+    <div class="tariff-modal-content">
+        <button class="modal-close" onclick="closeTariffModal('C')">✕</button>
+        
+        <div class="tariff-modal-header">
+            <h2>Категория C — Грузовой автомобиль</h2>
+            <div class="tariff-modal-price">от 10 000 ₽</div>
+        </div>
+        
+        <div class="tariff-modal-body">
+            <div class="tariff-description">
+                <p>Профессиональная подготовка водителей грузовых автомобилей. Курс разработан с учетом требований транспортных компаний и дает реальные навыки для трудоустройства.</p>
+            </div>
+            
+            <div class="tariff-details-grid">
+                <div class="detail-item">
+                    <span class="detail-icon">📚</span>
+                    <div class="detail-content">
+                        <h4>Теоретический курс</h4>
+                        <p>160 академических часов</p>
+                        <ul>
+                            <li>ПДД для грузового транспорта</li>
+                            <li>Устройство грузовых автомобилей</li>
+                            <li>Правила перевозки грузов</li>
+                            <li>Режим труда и отдыха водителя</li>
+                            <li>Транспортное законодательство</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">🚛</span>
+                    <div class="detail-content">
+                        <h4>Практическое вождение</h4>
+                        <p>72 академических часа</p>
+                        <ul>
+                            <li>Габаритное маневрирование</li>
+                            <li>Вождение с прицепом</li>
+                            <li>Погрузка и разгрузка</li>
+                            <li>Движение задним ходом по зеркалам</li>
+                            <li>Экономичное вождение</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">✅</span>
+                    <div class="detail-content">
+                        <h4>Что входит в стоимость</h4>
+                        <ul>
+                            <li>Учебные материалы для профессиональных водителей</li>
+                            <li>Топливо для учебного грузовика</li>
+                            <li>Допуск к экзамену в ГИБДД</li>
+                            <li>Помощь в трудоустройстве</li>
+                            <li>Консультация по получению категории CE</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tariff-note highlight">
+                <p>🎯 <strong>Трудоустройство:</strong> Наши выпускники работают в крупнейших транспортных компаниях. Средняя зарплата водителя категории C — от 80 000 ₽.</p>
+            </div>
+        </div>
+        
+        <div class="tariff-modal-footer">
+            <button class="btn btn-primary" onclick="signUp('C')">Записаться на курс</button>
+            <button class="btn btn-secondary" onclick="closeTariffModal('C')">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
